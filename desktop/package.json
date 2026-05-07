@@ -6,11 +6,9 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder",
-    "cleanup": "electron cleanup.js",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux",
-    "package": "electron-packager . SmartResumeOrganizer --platform=win32 --arch=x64 --out=dist --overwrite --icon=icons/icon.ico"
+    "dist:linux": "electron-builder --linux"
   },
   "devDependencies": {
     "electron": "^41.5.0",
@@ -27,24 +25,17 @@
   },
   "build": {
     "appId": "com.yourcompany.smartresume",
-    "productName": "Smart Resume Organizer",
+    "productName": "AI Recruiter Desktop",
     "directories": {
-      "output": "dist"
+      "output": "release"
     },
+    "files": [
+      "**/*",
+      "!node_modules/.cache/**/*"
+    ],
     "win": {
       "target": "nsis",
-      "icon": "icons/icon.AITrayResume.png"
-    },
-    "mac": {
-      "target": "dmg",
-      "icon": "icons/icon.icns"
-    },
-    "linux": {
-      "target": [
-        "AppImage",
-        "deb"
-      ],
-      "icon": "icons/icon.png"
+      "icon": "icons/AITrayResume.png"
     }
   }
 }

@@ -1,6 +1,6 @@
 // frontend/src/App.jsx
 
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import MainLayout from "./components/Layout/MainLayout";
@@ -143,19 +143,33 @@ function App() {
     }
   };
 
-  const browserRouter = createBrowserRouter([
-    {
-      path: "/",
-      element: <MainLayout isElectron={isElectron} />,
-      children: [
-        { path: "", element: <DashBoard isElectron={isElectron} /> },
-        { path: "resume", element: <Resume isElectron={isElectron} /> },
-        { path: "WatchPage", element: <WatchPage isElectron={isElectron} /> },
-        { path: "setting", element: <Setting isElectron={isElectron} /> },
-      ],
-    },
-  ]);
-
+  // const browserRouter = createBrowserRouter([
+  //   {
+  //     path: "/",
+  //     element: <MainLayout isElectron={isElectron} />,
+  //     children: [
+  //       { path: "", element: <DashBoard isElectron={isElectron} /> },
+  //       { path: "resume", element: <Resume isElectron={isElectron} /> },
+  //       { path: "WatchPage", element: <WatchPage isElectron={isElectron} /> },
+  //       { path: "setting", element: <Setting isElectron={isElectron} /> },
+  //     ],
+  //   },
+  // ]);
+  const router = (
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout isElectron={isElectron} />}>
+          <Route index element={<DashBoard isElectron={isElectron} />} />
+          <Route path="resume" element={<Resume isElectron={isElectron} />} />
+          <Route
+            path="WatchPage"
+            element={<WatchPage isElectron={isElectron} />}
+          />
+          <Route path="setting" element={<Setting isElectron={isElectron} />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
   const modalContent = isElectron && pendingFile && (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
@@ -210,7 +224,7 @@ function App() {
 
   return (
     <>
-      <RouterProvider router={browserRouter} />
+      {router}
 
       {/* Global Classification Modal - Rendered in Portal */}
       {modalContent && createPortal(modalContent, document.body)}

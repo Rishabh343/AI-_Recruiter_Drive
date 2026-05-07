@@ -1,7 +1,9 @@
 // desktop/main.js
 const { app, BrowserWindow, ipcMain, Tray, Menu, shell } = require("electron");
 require("dotenv").config();
+const fs = require("fs");
 const path = require("path");
+
 const {
   startFileWatcher,
   organizeFile,
@@ -18,7 +20,7 @@ const {
 
 let mainWindow = null;
 let tray = null;
-
+const isDev = false;
 // CREATE MAIN WINDOW
 
 function createWindow() {
@@ -34,12 +36,29 @@ function createWindow() {
     },
   });
 
-  const reactPort = process.env.PORT;
-  const reactUrl = `http://localhost:${reactPort}`;
+  // const reactPort = process.env.PORT;
+  // const reactUrl = `http://localhost:${reactPort}`;
 
-  console.log(`🟢 Loading React from: ${reactUrl}`);
-  mainWindow.loadURL(reactUrl);
+  // console.log(`🟢 Loading React from: ${reactUrl}`);
+  // mainWindow.loadURL(reactUrl);
+  if (isDev) {
+    // Development: load from React dev server
+    mainWindow.loadURL("http://localhost:5173");
+    // mainWindow.webContents.openDevTools();
+    console.log("🟢 Development mode: Loading from http://localhost:5173");
+  } else {
+    // Production: load from built files
+    const buildPath = path.join(__dirname, "dist", "index.html");
 
+    // Check if build exists
+    if (fs.existsSync(buildPath)) {
+      mainWindow.loadFile(buildPath);
+      console.log(`🟢 Production mode: Loading from ${buildPath}`);
+    } else {
+      console.error(`❌ Build not found at ${buildPath}`);
+      console.error("Please run: cd frontend && npm run build");
+    }
+  }
   // Open DevTools for debugging
   mainWindow.webContents.openDevTools();
 
@@ -68,13 +87,12 @@ function createWindow() {
     },
   );
 }
-
+Menu.setApplicationMenu(null);
 // CREATE SYSTEM TRAY
 
 function createTray() {
   let iconPath = path.join(__dirname, "icons", "AITrayResume.png");
 
-  const fs = require("fs");
   if (!fs.existsSync(iconPath)) {
     iconPath = path.join(__dirname, "icon.png");
     if (!fs.existsSync(iconPath)) {
