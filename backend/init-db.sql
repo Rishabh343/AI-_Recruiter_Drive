@@ -1,0 +1,38 @@
+-- -- Create categories table
+-- CREATE TABLE IF NOT EXISTS categories (
+--     id SERIAL PRIMARY KEY,
+--     name VARCHAR(255) NOT NULL UNIQUE,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- -- Create resume table
+-- CREATE TABLE IF NOT EXISTS resume (
+--     id SERIAL PRIMARY KEY,
+--     original_filename VARCHAR(255) NOT NULL,
+--     stored_filename VARCHAR(255) NOT NULL UNIQUE,
+--     file_path TEXT NOT NULL,
+--     category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,
+--     file_size INTEGER,
+--     notes TEXT,
+--     upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     is_active BOOLEAN DEFAULT TRUE
+-- );
+
+-- -- Create indexes for performance
+-- CREATE INDEX IF NOT EXISTS idx_resumes_category ON resume(category_id);
+-- CREATE INDEX IF NOT EXISTS idx_resumes_upload_date ON resume(upload_date DESC);
+-- CREATE INDEX IF NOT EXISTS idx_resumes_filename ON resume(original_filename);
+
+-- -- Insert default categories if they don't exist
+-- INSERT INTO categories (name) VALUES
+--     ('Software Engineer'),
+--     ('Data Scientist'),
+--     ('Project Manager'),
+--     ('DevOps Engineer'),
+--     ('UI/UX Designer'),
+--     ('Frontend Developer'),
+--     ('Backend Developer'),
+--     ('Full Stack Developer'),
+--     ('Mobile Developer'),
+--     ('QA Engineer')
+-- ON CONFLICT (name) DO NOTHING;

@@ -1,0 +1,18 @@
+-- -- Create categories table
+-- CREATE TABLE IF NOT EXISTS categories (
+--     id SERIAL PRIMARY KEY,
+--     name VARCHAR(255) NOT NULL UNIQUE
+-- );
+
+-- -- Create resume table
+-- CREATE TABLE IF NOT EXISTS resume (
+--     id SERIAL PRIMARY KEY,
+--     original_filename VARCHAR(255) NOT NULL,
+--     stored_filename VARCHAR(255),
+--     file_path TEXT,
+--     category_id INTEGER REFERENCES categories(id),
+--     file_size BIGINT,
+--     notes TEXT,
+--     upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     is_active BOOLEAN DEFAULT TRUE
+-- );
