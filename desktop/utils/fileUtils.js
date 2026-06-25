@@ -4,8 +4,6 @@ const path = require("path");
 const chokidar = require("chokidar");
 const os = require("os");
 const { dialog, Notification } = require("electron");
-
-// ✅ CORRECT IMPORT
 const { resume } = require("../models/resumeModel");
 const { category } = require("../models/categoryModel");
 const {
@@ -43,7 +41,7 @@ function initQueue(mainWindow) {
 
 function startFileWatcher(mainWindow) {
   const watchPath = watchedFolder || DEFAULT_WATCH_PATH;
-  console.log(`👀 Watching: ${watchPath}`);
+  console.log(` Watching: ${watchPath}`);
 
   setMainWindow(mainWindow);
 
@@ -60,12 +58,11 @@ function startFileWatcher(mainWindow) {
     awaitWriteFinish: { stabilityThreshold: 2000, pollInterval: 100 },
   });
 
-  // ============================================
   // FILE ADDED EVENT
-  // ============================================
+
   fileWatcher.on("add", async (filePath) => {
     if (filePath.includes("Categorized")) {
-      console.log(`⏭️ Skipping (in Categorized): ${path.basename(filePath)}`);
+      console.log(` Skipping (in Categorized): ${path.basename(filePath)}`);
       return;
     }
 
@@ -75,7 +72,7 @@ function startFileWatcher(mainWindow) {
         const stats = await fs.stat(filePath);
         const fileName = path.basename(filePath);
 
-        console.log(`📄 New file detected: ${fileName}`);
+        console.log(` New file detected: ${fileName}`);
 
         const fileData = {
           path: filePath,
@@ -92,7 +89,7 @@ function startFileWatcher(mainWindow) {
         });
 
         notification.on("click", () => {
-          console.log("🔔 Notification clicked");
+          console.log(" Notification clicked");
           if (mainWindow && !mainWindow.isDestroyed()) {
             mainWindow.show();
             mainWindow.focus();
@@ -106,13 +103,12 @@ function startFileWatcher(mainWindow) {
     }
   });
 
-  // ============================================
-  // ✅ FIXED FILE DELETED EVENT
-  // ============================================
+  //  FIXED FILE DELETED EVENT
+
   fileWatcher.on("unlink", async (filePath) => {
     // Skip Categorized folder
     if (filePath.includes("Categorized")) {
-      console.log(`⏭️ Ignoring unlink in Categorized folder`);
+      console.log(` Ignoring unlink in Categorized folder`);
       return;
     }
 
@@ -122,14 +118,14 @@ function startFileWatcher(mainWindow) {
     }
 
     const fileName = path.basename(filePath);
-    console.log(`⚠️ Unlink detected: ${fileName}`);
+    console.log(` Unlink detected: ${fileName}`);
 
     // Wait to see if this is a move operation
     setTimeout(async () => {
       try {
         // Check if file still exists at original location
         await fs.access(filePath);
-        console.log(`📄 File still exists: ${fileName}`);
+        console.log(` File still exists: ${fileName}`);
         return;
       } catch {
         // File doesn't exist at original location - check if moved to Categorized
@@ -138,7 +134,7 @@ function startFileWatcher(mainWindow) {
 
         try {
           await fs.access(categorizedPath);
-          console.log(`📦 File was moved (not deleted): ${fileName}`);
+          console.log(` File was moved (not deleted): ${fileName}`);
           return;
         } catch {
           // File is actually deleted
@@ -147,7 +143,7 @@ function startFileWatcher(mainWindow) {
             if (resumeRecord) {
               await resume.deleteResumeServices(resumeRecord.id);
               console.log(
-                `🗑️ Removed from database: ${resumeRecord.original_filename}`,
+                `Removed from database: ${resumeRecord.original_filename}`,
               );
 
               if (mainWindow && !mainWindow.isDestroyed()) {
@@ -166,7 +162,7 @@ function startFileWatcher(mainWindow) {
   });
 
   fileWatcher.on("error", (error) => {
-    console.error("❌ Watcher error:", error);
+    console.error(" Watcher error:", error);
   });
 
   return watchPath;
@@ -174,7 +170,7 @@ function startFileWatcher(mainWindow) {
 
 async function organizeFile(filePath, categoryId, mainWindow) {
   try {
-    console.log("🔍 Received categoryId:", categoryId);
+    console.log(" Received categoryId:", categoryId);
 
     if (!filePath || typeof filePath !== "string") {
       throw new Error("Invalid file path");
@@ -191,7 +187,7 @@ async function organizeFile(filePath, categoryId, mainWindow) {
     }
 
     const categoryName = categoryObj.name;
-    console.log("✅ Category name:", categoryName);
+    console.log(" Category name:", categoryName);
 
     const baseDir = path.dirname(filePath);
     const ext = path.extname(filePath);
@@ -226,7 +222,7 @@ async function organizeFile(filePath, categoryId, mainWindow) {
     };
 
     const savedResume = await resume.createResumeServices(resumeData);
-    console.log(`💾 Saved to database, ID: ${savedResume.id}`);
+    console.log(` Saved to database, ID: ${savedResume.id}`);
 
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send("resume-saved", savedResume);
@@ -258,23 +254,9 @@ function getWatchedFolder() {
   return watchedFolder || DEFAULT_WATCH_PATH;
 }
 
-async function changeWatchedFolder(mainWindow) {
-  const result = await dialog.showOpenDialog(mainWindow, {
-    properties: ["openDirectory"],
-    title: "Select Folder to Watch",
-  });
-  if (!result.canceled && result.filePaths.length > 0) {
-    watchedFolder = result.filePaths[0];
-    startFileWatcher(mainWindow);
-    return { success: true, folder: watchedFolder };
-  }
-  return { success: false };
-}
-
 module.exports = {
   startFileWatcher,
   organizeFile,
   getWatchedFolder,
-  changeWatchedFolder,
   initQueue,
 };

@@ -4,7 +4,7 @@ import cors from "cors";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import resumeRoutes from "./routes/resumeRoutes.js";
 
-import { errorHandler, notFound } from "./middlewares/errorMiddleware.js";
+import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 dotenv.config();
 const port = process.env.PORT || 3000;
 const app = express();

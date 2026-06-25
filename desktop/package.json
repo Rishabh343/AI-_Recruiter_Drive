@@ -24,8 +24,8 @@
     "fs-extra": "^11.1.0"
   },
   "build": {
-    "appId": "com.yourcompany.smartresume",
-    "productName": "AI Recruiter Desktop",
+    "appId": "com.yourcompany.airecruiterdrive",
+    "productName": "AI Recruiter Drive",
     "directories": {
       "output": "release"
     },

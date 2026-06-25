@@ -9,15 +9,14 @@ const resumeElectron = {
 
   getAllResumesServices(options = {}) {
     try {
-      const { search = "", category = null, page = 1, limit = 10 } = options;
+      const { search = "", category = null, page = 1, limit = 10} = options;
 
       // Calculate offset
       const offset = (page - 1) * limit;
       const searchPattern = `%${search}%`;
 
-      // ============================================
       // MAIN QUERY WITH PAGINATION
-      // ============================================
+
       let query = `
       SELECT r.*, c.name AS category_name 
       FROM resumes r 
@@ -56,7 +55,7 @@ const resumeElectron = {
       if (category) {
         countQuery += ` AND r.category_id = ?`;
         countValues.push(category);
-      }
+      }            
 
       const totalResult = db.prepare(countQuery).get(...countValues);
       const total = totalResult.total;

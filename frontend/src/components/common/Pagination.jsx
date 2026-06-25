@@ -23,47 +23,55 @@ const Pagination = ({ pagination, onPageChange }) => {
   };
 
   return (
-    <div className="flex justify-center items-center gap-2 mt-6 py-4">
+    <div className="flex flex-wrap justify-center items-center gap-2 mt-6 py-4">
+      {/* Previous */}
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={!hasPrev}
-        className={`px-3 py-1 rounded border ${
-          hasPrev
-            ? "hover:bg-gray-100 cursor-pointer"
-            : "opacity-50 cursor-not-allowed"
-        }`}
+        className={`px-4 py-2 text-sm rounded-lg border transition
+    ${
+      hasPrev
+        ? "bg-white border-gray-200 text-gray-700 hover:bg-gray-100"
+        : "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
+    }`}
       >
         Previous
       </button>
 
+      {/* Page Numbers */}
       {getPageNumbers().map((pageNum) => (
         <button
           key={pageNum}
           onClick={() => onPageChange(pageNum)}
-          className={`px-3 py-1 rounded border ${
-            pageNum === page
-              ? "bg-blue-600 text-white border-blue-600"
-              : "hover:bg-gray-100"
-          }`}
+          className={`min-w-[40px] h-[40px] text-sm rounded-lg border transition
+      ${
+        pageNum === page
+          ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+          : "bg-white border-gray-200 text-gray-700 hover:bg-gray-100"
+      }`}
         >
           {pageNum}
         </button>
       ))}
 
+      {/* Next */}
       <button
         onClick={() => onPageChange(page + 1)}
         disabled={!hasNext}
-        className={`px-3 py-1 rounded border ${
-          hasNext
-            ? "hover:bg-gray-100 cursor-pointer"
-            : "opacity-50 cursor-not-allowed"
-        }`}
+        className={`px-4 py-2 text-sm rounded-lg border transition
+    ${
+      hasNext
+        ? "bg-white border-gray-200 text-gray-700 hover:bg-gray-100"
+        : "bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed"
+    }`}
       >
         Next
       </button>
 
-      <span className="text-sm text-gray-500 ml-4">
-        Page {page} of {totalPages}
+      {/* Page Info */}
+      <span className="text-sm text-gray-500 ml-2 sm:ml-4">
+        Page <span className="font-medium text-gray-700">{page}</span> of{" "}
+        <span className="font-medium text-gray-700">{totalPages}</span>
       </span>
     </div>
   );

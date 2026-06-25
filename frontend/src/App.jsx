@@ -11,7 +11,7 @@ import WatchPage from "./components/pages/WatchPage";
 
 function App() {
   const [isElectron, setIsElectron] = useState(false);
-  const [isElectronReady, setIsElectronReady] = useState(false); // ✅ ADD THIS
+  const [isElectronReady, setIsElectronReady] = useState(false);
   const [pendingFile, setPendingFile] = useState(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
   const [categories, setCategories] = useState([]);
@@ -35,7 +35,7 @@ function App() {
     const checkElectron = async () => {
       if (window.electronAPI?.isElectron) {
         setIsElectron(true);
-        console.log("✅ Running in Electron Desktop App");
+        console.log(" Running in Electron Desktop App");
 
         // Test connection with retry
         let retries = 0;
@@ -48,7 +48,7 @@ function App() {
               { test: "Hello from React!" },
             );
             console.log("IPC Response:", response);
-            setIsElectronReady(true); // ✅ Mark as ready
+            setIsElectronReady(true); //  Mark as ready
             return true;
           } catch (error) {
             console.error("IPC test failed, retrying...", error);
@@ -64,7 +64,7 @@ function App() {
 
         await testConnection();
 
-        // ✅ Listen for auto-detected files (from queue)
+        //  Listen for auto-detected files (from queue)
         if (window.electronAPI.onFileDetected) {
           console.log("✅ Registering onFileDetected listener");
           window.electronAPI.onFileDetected((fileData) => {
@@ -73,18 +73,15 @@ function App() {
           });
         }
 
-        // ✅ Listen for notification click
+        //  Listen for notification click
         if (window.electronAPI.onNotificationClicked) {
           window.electronAPI.onNotificationClicked((fileData) => {
-            console.log(
-              "🔔 Notification clicked, opening modal for:",
-              fileData,
-            );
+            console.log(" Notification clicked, opening modal for:", fileData);
             setPendingFile(fileData);
           });
         }
       } else {
-        console.log("🌐 Running in Web Browser");
+        console.log(" Running in Web Browser");
         setIsElectronReady(true); // Web mode is always ready
       }
     };
@@ -98,7 +95,7 @@ function App() {
     };
   }, []);
 
-  // ✅ Show loading screen while Electron is initializing
+  //  Show loading screen while Electron is initializing
   if (!isElectronReady && isElectron) {
     return (
       <div className="flex items-center justify-center h-screen bg-gray-100">
@@ -129,32 +126,19 @@ function App() {
 
       if (result.success) {
         alert(
-          `✅ File organized to: ${result.category}/${result.year}/${result.month}`,
+          ` File organized to: ${result.category}/${result.year}/${result.month}`,
         );
         setPendingFile(null);
         setSelectedCategoryId("");
         window.dispatchEvent(new CustomEvent("resume-uploaded"));
       } else {
-        alert(`❌ Error: ${result.error}`);
+        alert(` Error: ${result.error}`);
       }
     } catch (error) {
       console.error("Classification error:", error);
       alert("Failed to organize file");
     }
   };
-
-  // const browserRouter = createBrowserRouter([
-  //   {
-  //     path: "/",
-  //     element: <MainLayout isElectron={isElectron} />,
-  //     children: [
-  //       { path: "", element: <DashBoard isElectron={isElectron} /> },
-  //       { path: "resume", element: <Resume isElectron={isElectron} /> },
-  //       { path: "WatchPage", element: <WatchPage isElectron={isElectron} /> },
-  //       { path: "setting", element: <Setting isElectron={isElectron} /> },
-  //     ],
-  //   },
-  // ]);
   const router = (
     <HashRouter>
       <Routes>
@@ -229,11 +213,11 @@ function App() {
       {/* Global Classification Modal - Rendered in Portal */}
       {modalContent && createPortal(modalContent, document.body)}
 
-      {isElectron && process.env.NODE_ENV === "development" && (
+      {/* {isElectron && process.env.NODE_ENV === "development" && (
         <div className="fixed bottom-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs z-50">
           🖥️ Desktop Mode
         </div>
-      )}
+      )} */}
     </>
   );
 }

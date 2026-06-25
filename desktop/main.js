@@ -20,7 +20,7 @@ const {
 
 let mainWindow = null;
 let tray = null;
-const isDev = false;
+const isDev = true;
 // CREATE MAIN WINDOW
 
 function createWindow() {
@@ -36,16 +36,14 @@ function createWindow() {
     },
   });
 
-  // const reactPort = process.env.PORT;
-  // const reactUrl = `http://localhost:${reactPort}`;
-
-  // console.log(`🟢 Loading React from: ${reactUrl}`);
-  // mainWindow.loadURL(reactUrl);
+  const reactPort = process.env.PORT;
   if (isDev) {
     // Development: load from React dev server
-    mainWindow.loadURL("http://localhost:5173");
+    mainWindow.loadURL(`http://localhost:${reactPort}`);
     // mainWindow.webContents.openDevTools();
-    console.log("🟢 Development mode: Loading from http://localhost:5173");
+    console.log(
+      ` Development mode: Loading from http://localhost:${reactPort}`,
+    );
   } else {
     // Production: load from built files
     const buildPath = path.join(__dirname, "dist", "index.html");
@@ -53,17 +51,17 @@ function createWindow() {
     // Check if build exists
     if (fs.existsSync(buildPath)) {
       mainWindow.loadFile(buildPath);
-      console.log(`🟢 Production mode: Loading from ${buildPath}`);
+      console.log(` Production mode: Loading from ${buildPath}`);
     } else {
-      console.error(`❌ Build not found at ${buildPath}`);
+      console.error(` Build not found at ${buildPath}`);
       console.error("Please run: cd frontend && npm run build");
     }
   }
   // Open DevTools for debugging
-  mainWindow.webContents.openDevTools();
+  // mainWindow.webContents.openDevTools();
 
   mainWindow.once("ready-to-show", () => {
-    console.log("✅ Window ready");
+    console.log("Window ready");
     mainWindow.show();
   });
 
@@ -71,7 +69,7 @@ function createWindow() {
     mainWindow = null;
   });
 
-  // ✅ Handle window close (hide instead of quit)
+  //  Handle window close (hide instead of quit)
   mainWindow.on("close", (event) => {
     if (!app.isQuitting) {
       event.preventDefault();
@@ -83,7 +81,7 @@ function createWindow() {
   mainWindow.webContents.on(
     "did-fail-load",
     (event, errorCode, errorDescription) => {
-      console.error(`❌ Failed to load: ${errorDescription}`);
+      console.error(` Failed to load: ${errorDescription}`);
     },
   );
 }
@@ -96,14 +94,14 @@ function createTray() {
   if (!fs.existsSync(iconPath)) {
     iconPath = path.join(__dirname, "icon.png");
     if (!fs.existsSync(iconPath)) {
-      console.log("⚠️ No icon found, using default");
+      console.log(" No icon found, using default");
       iconPath = null;
     }
   }
 
   try {
     tray = new Tray(iconPath);
-    tray.setToolTip("Smart Resume Organizer");
+    tray.setToolTip("AI Recruiter Drive");
 
     const contextMenu = Menu.buildFromTemplate([
       {
@@ -140,9 +138,9 @@ function createTray() {
       }
     });
 
-    console.log("✅ System tray created successfully");
+    console.log(" System tray created successfully");
   } catch (error) {
-    console.error("❌ Failed to create tray:", error.message);
+    console.error(" Failed to create tray:", error.message);
   }
 }
 
@@ -211,7 +209,7 @@ function registerIpcHandlers() {
     return { success: true };
   });
 
-  // ✅ FIXED PDF viewer handler
+  // FIXED PDF viewer handler
   ipcMain.handle("open-pdf-viewer", async (event, filePath) => {
     try {
       console.log("📄 Opening PDF Viewer for:", filePath);
@@ -225,11 +223,11 @@ function registerIpcHandlers() {
 }
 
 // APP LIFECYCLE
-// ============================================
+
 app.isQuitting = false;
 
 app.whenReady().then(() => {
-  console.log("✅ Electron app ready");
+  console.log(" Electron app ready");
   createWindow();
   createTray();
   registerIpcHandlers();

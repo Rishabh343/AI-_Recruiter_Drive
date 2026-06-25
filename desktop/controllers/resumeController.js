@@ -27,10 +27,11 @@ const resumeController = {
 
       return {
         success: true,
-        message: "Resumes fetched successfully",
+        message: "Resumes fetched successfully",               
         data: result.data,
         pagination: result.pagination,
       };
+
     } catch (error) {
       console.error("Error in getAllResumes:", error.message);
       return {
@@ -94,6 +95,10 @@ const resumeController = {
       };
     }
   },
+// --------------------------------------------------
+//has to be reviewed 
+// --------------------------------------------------
+
 
   // Upload file manually from frontend
   uploadFileManual: async (uploadData) => {

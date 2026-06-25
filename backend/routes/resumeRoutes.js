@@ -1,6 +1,6 @@
 import express from "express"
 import { deleteResume, downloadResume, getAllResumes, getResumesById, searchResume, updateResume, uploadResume } from "../controllers/resumeController.js";
-import { upload } from "../middlewares/uploadMiddleware.js";
+import { upload } from "../middleware/uploadMiddleware.js";
 const router=express.Router()
 
 router.get('/search',searchResume);

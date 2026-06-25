@@ -1,3 +1,4 @@
+// frontend/src/services/api.js
 // import axios from "axios";
 
 // const API = axios.create({
@@ -5,6 +6,7 @@
 // });
 
 // // Resume Endpoints
+
 // export const getAllResumes = () => API.get("/resumes");
 // export const searchResume = (search) =>
 //   API.get("/resumes/search", {
@@ -18,53 +20,71 @@
 
 // export default API;
 // export const uploadResume = (data) => API.post("/resumes/upload", data);
-// frontend/src/services/api.js
-// Works in both Electron Desktop and Web Browser
 
+// Works in both Electron Desktop and Web Browser
+// import dotenv from "dotenv"
+// dotenv.config();
 import axios from "axios";
 
-// ============================================
+// const port = process.env.PORT;
+
 // ENVIRONMENT DETECTION
-// ============================================
 
 const isElectron = () => {
   return window.electronAPI?.isElectron === true;
 };
 
-// ============================================
 // BASE CONFIGURATION
-// ============================================
 
-const API_BASE_URL = "http://localhost:8000/api";
+const API_BASE_URL = `http://localhost:8000/api`;
 const API = axios.create({
   baseURL: API_BASE_URL,
 });
 
-// ============================================
 // RESUME API (Works in both Electron & Web)
-// ============================================
 
 // Get all resumes
+// frontend/src/services/api.js
+
 export const getAllResumes = async (params = {}) => {
   if (isElectron()) {
-    // 🖥️ ELECTRON MODE: Direct IPC call
+    console.log("🔵 ELECTRON MODE");
     const result = await window.electronAPI.getResumes(params);
     return { data: result };
   } else {
-    // 🌐 WEB MODE: HTTP call
-    const response = await API.get("/resumes", { params });
-    return response;
+    console.log("🟢 WEB MODE - Making API call...");
+    console.log("📡 URL:", `${API_BASE_URL}/resumes`);
+    console.log("📦 Params:", params);
+    
+    try {
+      const response = await API.get("/resumes", { params });
+      console.log("✅ API Success:", response.data);
+      return response;
+    } catch (error) {
+      console.error("❌ API Error:", error.message);
+      console.error("❌ Error Details:", error.response?.data || error);
+      console.error("❌ Full Error:", error);
+      
+      // Return fallback data so UI doesn't crash
+      return {
+        data: {
+          success: false,
+          message: error.message,
+          data: []
+        }
+      };
+    }
   }
 };
 
 // Search resumes by keyword
 export const searchResume = async (search) => {
   if (isElectron()) {
-    // 🖥️ ELECTRON MODE
+    //  ELECTRON MODE
     const result = await window.electronAPI.searchResumes(search);
     return { data: result };
   } else {
-    // 🌐 WEB MODE
+    //  WEB MODE
     const response = await API.get("/resumes/search", {
       params: { q: search },
     });
@@ -75,11 +95,11 @@ export const searchResume = async (search) => {
 // Delete resume by ID
 export const deleteResume = async (id) => {
   if (isElectron()) {
-    // 🖥️ ELECTRON MODE
+    //  ELECTRON MODE
     const result = await window.electronAPI.deleteResume(id);
     return { data: result };
   } else {
-    // 🌐 WEB MODE
+    //  WEB MODE
     const response = await API.delete(`/resumes/${id}`);
     return response;
   }
@@ -87,50 +107,50 @@ export const deleteResume = async (id) => {
 
 // Upload resume (manual upload for web)
 export const uploadResume = async (formData) => {
-  if (isElectron()) {
-    // 🖥️ ELECTRON MODE: Handle file upload via IPC
-    try {
-      const file = formData.get("resume");
-      const category_id = formData.get("category_id");
-      const notes = formData.get("notes");
+  // if (isElectron()) {
+  //   //  ELECTRON MODE: Handle file upload via IPC
+  //   try {
+  //     const file = formData.get("resume");
+  //     const category_id = formData.get("category_id");
+  //     const notes = formData.get("notes");
 
-      if (!file) {
-        throw new Error("No file selected");
-      }
+  //     if (!file) {
+  //       throw new Error("No file selected");
+  //     }
 
-      // Convert file to base64 using browser API
-      const buffer = await file.arrayBuffer();
-      const bytes = new Uint8Array(buffer);
-      let binary = "";
-      for (let i = 0; i < bytes.byteLength; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
-      const base64 = btoa(binary);
+  //     // Convert file to base64 using browser API
+  //     const buffer = await file.arrayBuffer();
+  //     const bytes = new Uint8Array(buffer);
+  //     let binary = "";
+  //     for (let i = 0; i < bytes.byteLength; i++) {
+  //       binary += String.fromCharCode(bytes[i]);
+  //     }
+  //     const base64 = btoa(binary);
 
-      const result = await window.electronAPI.uploadFileManual({
-        filename: file.name,
-        category_id: parseInt(category_id),
-        notes: notes || "",
-        fileData: base64,
-      });
+  //     const result = await window.electronAPI.uploadFileManual({
+  //       filename: file.name,
+  //       category_id: parseInt(category_id),
+  //       notes: notes || "",
+  //       fileData: base64,
+  //     });
 
-      return { data: result };
-    } catch (error) {
-      console.error("Electron upload error:", error);
-      return {
-        data: {
-          success: false,
-          message: error.message,
-        },
-      };
-    }
-  } else {
-    // 🌐 WEB MODE: HTTP upload using FormData
-    const response = await API.post("/resumes/upload", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-    return response;
-  }
+  //     return { data: result };
+  //   } catch (error) {
+  //     console.error("Electron upload error:", error);
+  //     return {
+  //       data: {
+  //         success: false,
+  //         message: error.message,
+  //       },
+  //     };
+  //   }
+  // } else {
+  //  WEB MODE: HTTP upload using FormData
+  const response = await API.post("/resumes/upload", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return response;
+  // }
 };
 
 // Get resume by ID
@@ -174,11 +194,11 @@ export const updateResume = async (id, updateData) => {
 // Get all categories
 export const getallCategories = async () => {
   if (isElectron()) {
-    // 🖥️ ELECTRON MODE
+    //  ELECTRON MODE
     const result = await window.electronAPI.getCategories();
     return { data: result };
   } else {
-    // 🌐 WEB MODE
+    //  WEB MODE
     const response = await API.get("/category");
     return response;
   }
@@ -228,9 +248,7 @@ export const deleteCategory = async (id) => {
   }
 };
 
-// ============================================
 // FILE WATCHER API (Electron only)
-// ============================================
 
 // Get watched folder (Electron only)
 export const getWatchedFolder = async () => {
@@ -282,9 +300,8 @@ export const onQueueUpdate = (callback) => {
     window.electronAPI.onQueueUpdate(callback);
   }
 };
-// ============================================
+
 // UTILITIES
-// ============================================
 
 // Check if running in Electron
 export const isElectronMode = () => isElectron();

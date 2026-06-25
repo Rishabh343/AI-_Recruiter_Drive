@@ -142,12 +142,12 @@ const WatchPage = () => {
               Change Folder
             </button> */}
 
-            <button
+            {/* <button
               onClick={handleOpenFolder}
               className="px-4 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-100 transition"
             >
               Open Folder
-            </button>
+            </button> */}
           </div>
         </div>
 
@@ -168,12 +168,12 @@ const WatchPage = () => {
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 sm:p-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-        <h3 className="font-semibold text-gray-800 flex items-center gap-2">
-  <FaClock className="text-yellow-500" />
-  Pending Files ({pendingFiles.length})
-</h3>
+          <h3 className="font-semibold text-gray-800 flex items-center gap-2">
+            <FaClock className="text-yellow-500" />
+            Pending Files ({pendingFiles.length})
+          </h3>
 
-          {pendingFiles.length > 0 && (
+          {/* {pendingFiles.length > 0 && (
             <button
               onClick={async () => {
                 await window.electronAPI.clearQueue();
@@ -183,7 +183,7 @@ const WatchPage = () => {
             >
               Clear All
             </button>
-          )}
+          )} */}
         </div>
 
         {/* Empty */}

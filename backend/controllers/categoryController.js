@@ -1,4 +1,4 @@
-import asyncHandler from "express-async-handler";
+import expressAsyncHandler from "express-async-handler";
 import { category } from "../models/categoryModel.js";
 
 // const handleResponse=(res,status,message,data=null)=>{
@@ -9,7 +9,7 @@ import { category } from "../models/categoryModel.js";
 //    })
 // }
 
-const getCategories = asyncHandler(async (req, res) => {
+const getCategories = expressAsyncHandler(async (req, res) => {
   const getcategories = await category.getAllServices();
   res.status(200).json({
     success: true,
@@ -19,7 +19,7 @@ const getCategories = asyncHandler(async (req, res) => {
   });
 });
 
-const createCategory = asyncHandler(async (req, res) => {
+const createCategory = expressAsyncHandler(async (req, res) => {
   const { name } = req.body;
   if (!name) {
     res.status(400);
@@ -33,7 +33,7 @@ const createCategory = asyncHandler(async (req, res) => {
     data: createcategories,
   });
 });
-const updateCategory = asyncHandler(async (req, res) => {
+const updateCategory = expressAsyncHandler(async (req, res) => {
   const { id } = req.params;
   const { name } = req.body;
   if (!name) {
@@ -51,7 +51,7 @@ const updateCategory = asyncHandler(async (req, res) => {
     data: updateCategory,
   });
 });
-const deleteCategory = asyncHandler(async (req, res) => {
+const deleteCategory = expressAsyncHandler(async (req, res) => {
   const { id } = req.params;
   const deleteCategory = await category.deleteServices(id);
   if (!deleteCategory) {
