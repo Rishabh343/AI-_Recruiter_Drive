@@ -1,7 +1,7 @@
 @"
 # AI_RECRUITER_DRIVE
 
-A cross-platform desktop application that automatically detects, classifies, and organizes resumes from your Downloads folder.
+A desktop application that automatically detects, classifies, and organizes resumes from your Downloads folder.
 
 ## Features
 
@@ -16,5 +16,5 @@ A cross-platform desktop application that automatically detects, classifies, and
 ## Tech Stack
 
 - **Frontend:** React + Vite + Tailwind CSS
-- **Backend:** Node.js + Express + PostgreSQL
+- **Backend:** Node.js + Express 
 - **Desktop:** Electron + SQLite
