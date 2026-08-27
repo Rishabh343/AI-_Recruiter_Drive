@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Recruiter Drive</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+  </head>
+  <body>
+    <!-- ============================================ -->
+    <!-- HEADER / NAVBAR                              -->
+    <!-- ============================================ -->
+    <header class="header">
+      <div class="container header-inner">
+        <div class="logo">📄 <span>AI</span>Recruiter Drive</div>
+        <nav class="nav">
+          <a href="#features">Features</a>
+          <a
+            href="https://github.com/Rishabh343/AI-_Recruiter_Drive/releases/download/v1.0.0/AI.Recruiter.Drive.Setup.1.0.0.exe"
+            >Download</a
+          >
+          <a
+            href="https://github.com/Rishabh343/AI-_Recruiter_Drive.git"
+            target="_blank"
+            class="nav-github"
+          >
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </nav>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle menu"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a
+          href="https://github.com/Rishabh343/AI-_Recruiter_Drive/releases/download/v1.0.0/AI.Recruiter.Drive.Setup.1.0.0.exe"
+          target="_blank"
+        >
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION                                 -->
+    <!-- ============================================ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="badge">🚀 v1.0.0</div>
+          <h1 class="hero-title">
+            Auto-Organize Your<br />
+            <span class="gradient-text">Resumes Instantly</span>
+          </h1>
+          <p class="hero-desc">
+            A cross-platform desktop app that automatically detects, classifies,
+            and organizes resumes from your Downloads folder.
+          </p>
+          <div class="hero-buttons">
+            <a
+              href="https://github.com/Rishabh343/AI-_Recruiter_Drive/releases/download/v1.0.0/AI.Recruiter.Drive.Setup.1.0.0.exe"
+              class="btn-primary"
+            >
+              <i class="fas fa-download"></i> Download for Windows
+            </a>
+            <a
+              href="https://github.com/Rishabh343/AI-_Recruiter_Drive.git"
+              target="_blank"
+              class="btn-secondary"
+            >
+              <i class="fab fa-github"></i> View on GitHub
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="stat-number" id="statResumes">0</span>
+              <span class="stat-label">Resumes Organized</span>
+            </div>
+            <div>
+              <span class="stat-number" id="statCategories">0</span>
+              <span class="stat-label">Categories</span>
+            </div>
+            <div>
+              <span class="stat-number" id="statUsers">0</span>
+              <span class="stat-label">Happy Users</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-image-inner">
+            <div class="image-placeholder">
+              <i class="fas fa-folder-open"></i>
+              <p>📂 Automatic Resume Organization</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FEATURES SECTION                            -->
+    <!-- ============================================ -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Features</span>
+          <h2 class="section-title">
+            Everything You Need to
+            <span class="gradient-text">Organize Resumes</span>
+          </h2>
+          <p class="section-desc">
+            Smart Resume Organizer automates the entire resume management
+            workflow.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Auto Detection</h3>
+            <p>Detects new resumes in Downloads folder in real-time.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📂</div>
+            <h3>Smart Organization</h3>
+            <p>Automatically moves files to Category/Year/Month folders.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Search & Filter</h3>
+            <p>Find any resume by filename, category, or notes.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Dashboard</h3>
+            <p>See total resumes, categories, and recent uploads.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🖥️</div>
+            <h3>Cross-Platform</h3>
+            <p>Works on Windows, macOS, and Linux.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Offline & Private</h3>
+            <p>All data stays on your computer – no cloud required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREENSHOT SECTION                          -->
+    <!-- ============================================ -->
+    <section class="screenshot-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Screenshot</span>
+          <h2 class="section-title">
+            See It in <span class="gradient-text">Action</span>
+          </h2>
+        </div>
+        <div class="screenshot-container">
+          <div class="screenshot-placeholder">
+            <div class="screenshot-content">
+              <div class="screenshot-header">
+                <span>📄 Smart Resume Organizer</span>
+                <span>—</span>
+                <span>🔍 Search</span>
+              </div>
+              <div class="screenshot-body">
+                <div class="screenshot-item">📄 john_doe_resume.pdf</div>
+                <div class="screenshot-item">📄 jane_smith_cv.docx</div>
+                <div class="screenshot-item">📄 mike_johnson.pdf</div>
+                <div class="screenshot-item">📄 sarah_williams.docx</div>
+              </div>
+              <div class="screenshot-footer">
+                <span>📊 Total: 124 resumes</span>
+                <span>🏷️ 12 categories</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- DOWNLOAD SECTION                            -->
+    <!-- ============================================ -->
+    <section class="download" id="download">
+      <div class="container download-inner">
+        <div class="download-content">
+          <span class="section-badge">Download</span>
+          <h2 class="section-title">
+            Ready to <span class="gradient-text">Get Started?</span>
+          </h2>
+          <p class="section-desc">
+            Download Smart Resume Organizer and start organizing your resumes
+            today.
+          </p>
+          <div class="download-buttons">
+            <a
+              href="https://github.com/Rishabh343/AI-_Recruiter_Drive/releases/download/v1.0.0/AI.Recruiter.Drive.Setup.1.0.0.exe"
+              class="btn-primary btn-large"
+            >
+              <i class="fas fa-download"></i> Download for Windows
+            </a>
+            <p class="download-note">
+              <i class="fas fa-shield-alt"></i> Free • Open Source • No
+              Installation Required
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                       -->
+    <!-- ============================================ -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-logo">📄 Smart<span>Resume</span></div>
+          <p class="footer-desc">
+            Auto-detect, classify, and organize resumes instantly.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#download">Download</a>
+          <a
+            href="https://github.com/Rishabh343/AI-_Recruiter_Drive.git"
+            target="_blank"
+            >GitHub</a
+          >
+        </div>
+        <div class="footer-social">
+          <a
+            href="https://github.com/Rishabh343/AI-_Recruiter_Drive.git"
+            target="_blank"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a href="www.linkedin.com/in/rishabh-sinha03" target="_blank"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+          <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>
+            &copy; 2026 Smart Resume Organizer. Built with ❤️ using Electron,
+            React, and Node.js.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>
